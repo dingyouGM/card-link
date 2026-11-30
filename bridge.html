@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铸卡页</title>
+<style>
+  body { margin:0; font-family:-apple-system,"PingFang SC",sans-serif; background:#f2f4f3; display:flex; justify-content:center; }
+  .wrap { width:100%; max-width:420px; padding:28px 18px; box-sizing:border-box; text-align:center; }
+  img.cover { width:180px; height:180px; object-fit:cover; border-radius:14px; background:#ddd; }
+  .title { font-size:20px; font-weight:700; margin:16px 0 6px; color:#111; }
+  .desc { font-size:14px; color:#666; margin-bottom:22px; }
+  button { width:100%; padding:14px 0; font-size:17px; font-weight:600; color:#fff; background:#07c160; border:none; border-radius:10px; }
+  button:active { opacity:.85; }
+  .status { margin-top:16px; font-size:13px; color:#888; word-break:break-all; min-height:18px; }
+  .hint { margin-top:10px; font-size:13px; color:#999; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="cover" id="cover" alt="">
+  <div class="title" id="title">加载中…</div>
+  <div class="desc" id="desc"></div>
+  <button id="shareBtn">点击分享发送卡片</button>
+  <div class="status" id="status"></div>
+  <div class="hint">请在抖音 App 内打开本页再点分享</div>
+</div>
+<script src="https://lf3-cdn-tos.douyinstatic.com/obj/magic-cn/gecko/offline/douyin/magic_eco/magic-public/bridge-aweme-1.4.6-production.umd.js"></script>
+<script>
+var qs = new URLSearchParams(location.search);
+var alias = qs.get('alias') || 'test1';
+var cfg = null;
+function setStatus(t){ document.getElementById('status').textContent = t; }
+function loadCfg(){
+  return fetch('cfg/' + encodeURIComponent(alias) + '.json', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('cfg ' + r.status); return r.json(); })
+    .then(function(j){
+      cfg = j;
+      document.getElementById('cover').src = cfg.cover;
+      document.getElementById('title').textContent = cfg.title;
+      document.getElementById('desc').textContent = cfg.desc || '';
+    });
+}
+function doShare(){
+  if(!cfg){ setStatus('配置未加载好，稍等再点'); return; }
+  var aweme = window.aweme || (window.__MAGIC__ && window.__MAGIC__.action && window.__MAGIC__.action.jsb);
+  if(aweme && aweme.app && typeof aweme.app.share === 'function'){
+    try {
+      aweme.app.share({
+        platform: 'share_native',
+        title: cfg.title,
+        desc: cfg.desc || '',
+        url: cfg.share_url,
+        innerUrl: cfg.share_url,
+        image: cfg.cover
+      }, function(res){ setStatus('分享回调：' + JSON.stringify(res || {})); });
+    } catch(e){ setStatus('分享调用失败：' + e.message); }
+  } else {
+    setStatus('未检测到抖音分享桥，请确认是在抖音 App 内打开');
+  }
+}
+document.getElementById('shareBtn').addEventListener('click', doShare);
+loadCfg().then(function(){ setTimeout(doShare, 800); }).catch(function(e){ setStatus('配置加载失败：' + e.message); });
+</script>
+</body>
+</html>
