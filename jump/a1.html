@@ -5,20 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>点这里领取资料</title>
 <style>
-html,body{margin:0;padding:0;min-height:100%;background:#07c160;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;box-sizing:border-box;background:linear-gradient(160deg,#0bd07c,#049e57)}
-img.cover{width:100%;max-width:420px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:block}
-.btn{margin-top:22px;background:#fff;color:#049e57;font-size:19px;font-weight:700;border:0;border-radius:999px;padding:15px 44px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
-.tip{margin-top:14px;color:rgba(255,255,255,.9);font-size:14px;text-align:center;line-height:1.6}
-a.raw{color:#fff;word-break:break-all;font-size:12px;opacity:.75}
+html,body{margin:0;padding:0;min-height:100%;background:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#333}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:64px 28px 40px;box-sizing:border-box}
+.ssl{display:flex;align-items:center;gap:7px;color:#8a8a8a;font-size:16px}
+.icons{margin-top:110px;display:flex;align-items:center;gap:14px}
+.dots{color:#d5d5d5;font-size:22px;letter-spacing:6px;transform:translateY(-4px)}
+.jump-tip{margin-top:52px;color:#b5b5b5;font-size:18px}
+.jump-sub{margin-top:20px;color:#7a7a7a;font-size:19px}
+.btn{margin-top:74px;width:100%;max-width:430px;background:#07c160;color:#fff;font-size:20px;border:0;border-radius:999px;padding:17px 0;box-shadow:0 6px 16px rgba(7,193,96,.35)}
+a.raw{margin-top:26px;color:#bbb;word-break:break-all;font-size:12px;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="wrap" id="wrap">
-  <img class="cover" id="targetImg" src="https://dingyougm.github.io/card-link/assets/cover-zl001.jpg" alt="点这里领取资料">
+<div class="wrap">
+  <div class="ssl">
+    <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 1.8 3.5 5v6.1c0 5.1 3.6 9.4 8.5 11.1 4.9-1.7 8.5-6 8.5-11.1V5L12 1.8z" fill="#07c160"/><path d="m8.6 12.2 2.3 2.3 4.5-4.7" stroke="#fff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>本链接已经过SSL安全加密，请放心点击</span>
+  </div>
+  <div class="icons">
+    <svg width="86" height="86" viewBox="0 0 96 96"><rect x="2" y="2" width="92" height="92" rx="20" fill="#000"/><g transform="translate(30 20)"><path d="M26 2v26.5a9.5 9.5 0 1 1-6.7-9.2" fill="none" stroke="#25F4EE" stroke-width="5.4" transform="translate(-1.6 1.6)"/><path d="M26 2v26.5a9.5 9.5 0 1 1-6.7-9.2" fill="none" stroke="#FE2C55" stroke-width="5.4" transform="translate(1.6 -1)"/><path d="M26 2v26.5a9.5 9.5 0 1 1-6.7-9.2" fill="none" stroke="#fff" stroke-width="5.4"/><path d="M26 3c.6 5.4 4 9.3 10 10.4" fill="none" stroke="#25F4EE" stroke-width="5.4" transform="translate(-1.6 1.6)"/><path d="M26 3c.6 5.4 4 9.3 10 10.4" fill="none" stroke="#FE2C55" stroke-width="5.4" transform="translate(1.6 -1)"/><path d="M26 3c.6 5.4 4 9.3 10 10.4" fill="none" stroke="#fff" stroke-width="5.4"/></g></svg>
+    <div class="dots">•••</div>
+    <svg width="86" height="86" viewBox="0 0 96 96"><rect x="2" y="2" width="92" height="92" rx="20" fill="#07c160"/><g fill="#fff"><path d="M36 26c-9.4 0-17 6.6-17 14.7 0 4.7 2.5 8.8 6.4 11.4L24 60l7.6-4.1c1.4.3 2.9.5 4.4.5 1.2 0 2.3-.1 3.4-.4C38.6 53.4 38 50.9 38 48.2 38 39.6 46.4 32.7 56.8 32.7c1.2 0 2.4.1 3.5.3C57.6 28.8 47.4 26 36 26z"/><circle cx="28.5" cy="39" r="2.6" fill="#07c160"/><circle cx="43.5" cy="39" r="2.6" fill="#07c160"/><path d="M57.5 36.5c-8.6 0-15.5 5.9-15.5 13.2 0 7.4 6.9 13.3 15.5 13.3 1.5 0 3-.2 4.4-.6L68 66l-1.2-6.6c4-2.3 6.2-5.7 6.2-9.7 0-7.3-6.9-13.2-15.5-13.2z"/><circle cx="50.5" cy="48" r="2.4" fill="#07c160"/><circle cx="64.5" cy="48" r="2.4" fill="#07c160"/></g></svg>
+  </div>
+  <div class="jump-tip">正在跳转到...</div>
+  <div class="jump-sub">如未自动打开请点击下方按钮</div>
   <button class="btn" id="goBtn">点击立即前往</button>
-  <div class="tip">正在为您跳转微信…<br>如未自动跳转，请点上方按钮或图片</div>
-  <div class="tip"><a class="raw" href="https://work.weixin.qq.com/kfid/kfcdfede878982aebe3">https://work.weixin.qq.com/kfid/kfcdfede878982aebe3</a></div>
+  <a class="raw" href="https://work.weixin.qq.com/kfid/kfcdfede878982aebe3">https://work.weixin.qq.com/kfid/kfcdfede878982aebe3</a>
 </div>
 <script>
 var TARGET = "https://work.weixin.qq.com/kfid/kfcdfede878982aebe3";
@@ -28,7 +40,6 @@ function jumpFunc() {
   setTimeout(function() { location.href = TARGET; }, 1500);
 }
 document.getElementById("goBtn").addEventListener("click", jumpFunc);
-document.getElementById("targetImg").addEventListener("click", jumpFunc);
 window.addEventListener("load", function() { setTimeout(jumpFunc, 800); });
 </script>
 </body>
