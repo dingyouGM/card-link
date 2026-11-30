@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>跳转中</title>
+<style>body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;color:#666;display:flex;align-items:center;justify-content:center;min-height:100vh;font-size:16px;padding:24px;box-sizing:border-box;text-align:center}</style>
+</head>
+<body>
+<div id="msg">正在跳转...</div>
+<script>
+// 哈希中转页: #d=<打包参数> → 跳到豆包落点页 ?d=<打包参数>
+// 若 # 后面的内容在半路被吃掉, 本页会停在提示文案上, 用来定位问题
+var h = location.hash.replace(/^#d=/, '');
+if (h && h.length > 8) {
+  location.replace('https://4mmjv4jbqzzgh.doubao.link/app/app_17k2p6j57c4?d=' + h);
+} else {
+  document.getElementById('msg').textContent = '参数在半路被吃掉了（哈希没传过来）';
+}
+</script>
+</body>
+</html>
