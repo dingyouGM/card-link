@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>点这里领取资料</title>
+<style>
+html,body{margin:0;padding:0;min-height:100%;background:#07c160;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;box-sizing:border-box;background:linear-gradient(160deg,#0bd07c,#049e57)}
+img.cover{width:100%;max-width:420px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:block}
+.btn{margin-top:22px;background:#fff;color:#049e57;font-size:19px;font-weight:700;border:0;border-radius:999px;padding:15px 44px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.tip{margin-top:14px;color:rgba(255,255,255,.9);font-size:14px;text-align:center;line-height:1.6}
+a.raw{color:#fff;word-break:break-all;font-size:12px;opacity:.75}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <img class="cover" id="targetImg" src="https://dingyougm.github.io/card-link/assets/cover-zl001.jpg" alt="点这里领取资料">
+  <button class="btn" id="goBtn">点击立即前往</button>
+  <div class="tip">正在为您跳转微信…<br>如未自动跳转，请点上方按钮或图片</div>
+  <div class="tip"><a class="raw" href="https://work.weixin.qq.com/kfid/kfcdfede878982aebe3">https://work.weixin.qq.com/kfid/kfcdfede878982aebe3</a></div>
+</div>
+<script>
+var TARGET = "https://work.weixin.qq.com/kfid/kfcdfede878982aebe3";
+function jumpFunc() {
+  // 与运营方模板同款: 先用 weixin:// 协议吊起微信(目标为企微 https 链接, URL 编码后拼入)
+  location.href = "weixin://biz/ww/profile/" + encodeURIComponent(TARGET);
+  setTimeout(function() { location.href = TARGET; }, 1500);
+}
+document.getElementById("goBtn").addEventListener("click", jumpFunc);
+document.getElementById("targetImg").addEventListener("click", jumpFunc);
+window.addEventListener("load", function() { setTimeout(jumpFunc, 800); });
+</script>
+</body>
+</html>
