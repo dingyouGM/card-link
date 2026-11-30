@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>卡片后台</title>
+<style>
+body{margin:0;background:#f7f8fa;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222}
+h1{font-size:20px;margin:0;padding:18px 16px 4px}
+.sub{color:#999;font-size:13px;padding:0 16px 10px}
+.box{background:#fff;margin:12px 14px;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+label{display:block;font-size:13.5px;color:#666;margin:12px 0 5px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;box-sizing:border-box;border:1px solid #e3e3e3;border-radius:9px;padding:11px;font-size:14.5px;background:#fafafa}
+.gen{width:100%;margin-top:16px;background:#07c160;color:#fff;font-size:17px;border:0;border-radius:10px;padding:14px 0}
+.out{margin-top:8px}
+.out .k{font-size:13px;color:#888;margin:14px 0 4px}
+.out .row{display:flex;gap:8px}
+.out input{flex:1;font-size:12.5px;min-width:0}
+.out button{flex:none;background:#07c160;color:#fff;border:0;border-radius:8px;padding:0 14px;font-size:14px}
+.qrs{display:flex;gap:14px;margin-top:14px}
+.qrs figure{flex:1;margin:0;text-align:center}
+.qrs img{width:100%;max-width:170px;border:1px solid #eee;border-radius:10px}
+.qrs figcaption{font-size:12.5px;color:#888;margin-top:5px}
+.card{border-top:1px solid #f0f0f0;padding:12px 0}
+.card:first-child{border-top:0}
+.card .t{font-weight:600;font-size:15.5px}
+.card .d{font-size:12.5px;color:#888;margin:3px 0 8px;word-break:break-all}
+.card .acts button{background:#fff;border:1px solid #07c160;color:#07c160;border-radius:7px;padding:6px 12px;font-size:13px;margin-right:8px}
+.card .acts button.del{border-color:#ddd;color:#999}
+.empty{color:#aaa;font-size:14px;text-align:center;padding:14px 0}
+.note{margin:4px 16px 24px;color:#999;font-size:12.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<h1>卡片后台</h1>
+<div class="sub">填表 → 生成 → 拿链接和二维码，无限生成</div>
+
+<div class="box">
+  <label>卡片标题</label>
+  <input id="f_title" value="点这里领取资料">
+  <label>卡片描述</label>
+  <input id="f_desc" value="点击查看更多精彩内容">
+  <label>封面图地址（可留默认）</label>
+  <input id="f_cover" value="https://dingyougm.github.io/card-link/assets/cover-zl001.jpg">
+  <label>目标链接（点开最终跳到哪，一般是企微）</label>
+  <input id="f_target" value="https://work.weixin.qq.com/kfid/kfcdfede878982aebe3">
+  <label>铸卡二维码内容（分享页里那张码指向哪，可留默认）</label>
+  <input id="f_bridge" value="https://lf6-cdn-tos.douyinstatic.com/tos-cn-i-k3u1fbpfcp/e3340d9fe6df4fcd999b6522d6c8f05a~tplv-k3u1fbpfcp-image.image?alias=mwaqyt&share=1&link_type=dy-link">
+  <button class="gen" onclick="generate()">生成这张卡</button>
+  <div class="out" id="out" style="display:none">
+    <div class="k">物料页链接（卡片落点，发这个也行）</div>
+    <div class="row"><input id="o_con" readonly><button onclick="cpv('o_con')">复制</button></div>
+    <div class="k">分享卡片页（照趣码样式，扫码铸卡）</div>
+    <div class="row"><input id="o_share" readonly><button onclick="cpv('o_share')">复制</button></div>
+    <div class="k">成长伙伴入口链接（snssdk 版）</div>
+    <div class="row"><input id="o_sn" readonly><button onclick="cpv('o_sn')">复制</button></div>
+    <div class="k">成长伙伴入口链接（sslocal 版）</div>
+    <div class="row"><input id="o_ss" readonly><button onclick="cpv('o_ss')">复制</button></div>
+    <div class="qrs">
+      <figure><img id="qr_sn" alt=""><figcaption>入口二维码</figcaption></figure>
+      <figure><img id="qr_share" alt=""><figcaption>分享页二维码</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="box">
+  <div style="font-weight:600;font-size:16px;margin-bottom:6px">我生成过的卡</div>
+  <div id="list"></div>
+</div>
+
+<p class="note">说明：这个后台生成的是承接页和入口链接（物料页→跳转页→你的目标），生成多少张都行。列表只存在这台设备的浏览器里，链接本身永久有效，换设备把链接复制走即可。每张卡独立 og 标题封面的版本（像 zl001 那种独立页），在电脑上跑源码包里的 gen.py 生成，或把参数发给富贵生成。</p>
+
+<script>
+var BASE = location.href.split('admin.html')[0];
+var KEY = 'cj_cards_v1';
+function enc(s){return encodeURIComponent(s);}
+function qr(u){return 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=10&data=' + enc(u);}
+function cpv(id){var i=document.getElementById(id);i.select();i.setSelectionRange(0,99999);if(navigator.clipboard){navigator.clipboard.writeText(i.value);}else{document.execCommand('copy');}}
+function build(c){
+  var jump = BASE + 'jump.html?t=' + enc(c.target);
+  var con = BASE + 'con.html?j=' + enc(jump);
+  var start = 'pages/web/index?jump_link=' + con;
+  var sn = 'snssdk1128://microapp?version=v2&app_id=ttdffea94340c22af901&version_type=current&start_page=' + enc(start);
+  var ss = 'sslocal://microapp?app_id=ttdffea94340c22af901&start_page=' + enc(start);
+  var share = BASE + 'share.html?c=' + enc(con) + '&q=' + enc(c.bridge || con) + '&title=' + enc(c.title) + '&desc=' + enc(c.desc) + '&cover=' + enc(c.cover);
+  return {con:con, share:share, sn:sn, ss:ss};
+}
+function generate(){
+  var c = {title:val('f_title'), desc:val('f_desc'), cover:val('f_cover'), target:val('f_target'), bridge:val('f_bridge'), ts:Date.now()};
+  var b = build(c);
+  document.getElementById('o_con').value = b.con;
+  document.getElementById('o_share').value = b.share;
+  document.getElementById('o_sn').value = b.sn;
+  document.getElementById('o_ss').value = b.ss;
+  document.getElementById('qr_sn').src = qr(b.sn);
+  document.getElementById('qr_share').src = qr(b.share);
+  document.getElementById('out').style.display = 'block';
+  var arr = load(); arr.unshift(c); save(arr); render();
+}
+function val(id){return document.getElementById(id).value.trim();}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)) || [];}catch(e){return [];}}
+function save(a){try{localStorage.setItem(KEY, JSON.stringify(a));}catch(e){}}
+function render(){
+  var arr = load(), box = document.getElementById('list');
+  if(!arr.length){box.innerHTML = '<div class="empty">还没有生成过卡</div>'; return;}
+  box.innerHTML = arr.map(function(c, i){
+    var b = build(c);
+    return '<div class="card"><div class="t">' + esc(c.title) + '</div><div class="d">目标: ' + esc(c.target) + '</div>' +
+    '<div class="acts"><button onclick="openLink(' + i + ')">打开分享页</button>' +
+    '<button onclick="copyCon(' + i + ')">复制物料页</button>' +
+    '<button class="del" onclick="delCard(' + i + ')">删除</button></div></div>';
+  }).join('');
+}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function openLink(i){var b = build(load()[i]); window.open(b.share, '_blank');}
+function copyCon(i){var b = build(load()[i]); if(navigator.clipboard){navigator.clipboard.writeText(b.con);}}
+function delCard(i){var a = load(); a.splice(i,1); save(a); render();}
+render();
+</script>
+</body>
+</html>
