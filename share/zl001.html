@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>分享卡片</title>
+<style>
+body{margin:0;background:#f7f8fa;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222}
+.tabs{display:flex;background:#fff;padding:0 6px;border-bottom:1px solid #eee;position:sticky;top:0}
+.tabs div{flex:1;text-align:center;padding:14px 0;font-size:14.5px;color:#666;border-bottom:2.5px solid transparent}
+.tabs div.on{color:#07c160;border-bottom-color:#07c160;font-weight:600}
+.box{background:#fff;margin:14px;border-radius:14px;padding:22px 18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.qr{display:block;margin:4px auto 14px;width:230px;height:230px}
+.steps{text-align:center;color:#555;font-size:15.5px;margin:6px 0 2px}
+.steps b{color:#07c160}
+.linkrow{display:flex;gap:8px;margin-top:18px}
+.linkrow input{flex:1;border:1px solid #e3e3e3;border-radius:9px;padding:11px;font-size:13px;color:#555;background:#fafafa;min-width:0}
+.cardrow{display:flex;gap:12px;align-items:center}
+.cardrow img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+.cardrow .t{font-size:16px;font-weight:600}
+.cardrow .d{font-size:13px;color:#888;margin-top:3px}
+.btns{display:flex;gap:12px;margin:14px}
+.btns button{flex:1;padding:14px 0;font-size:16px;border-radius:10px;border:1px solid #07c160;background:#fff;color:#07c160}
+.btns button.primary{background:#07c160;color:#fff}
+.note{margin:0 14px 20px;color:#999;font-size:12.5px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="tabs"><div>小程序链接</div><div>抖音短链锚点</div><div class="on">抖音短链</div><div>便捷链接</div></div>
+<div class="box">
+  <img class="qr" src="https://dingyougm.github.io/card-link/assets/qr-zl001.png" alt="分享二维码">
+  <div class="steps">苹果抖音扫码 → 点击<b>分享按钮</b> → 发送卡片</div>
+  <div class="linkrow"><input id="lk" readonly value="https://dingyougm.github.io/card-link/con/zl001.html"></div>
+</div>
+<div class="box">
+  <div class="cardrow"><img src="https://dingyougm.github.io/card-link/assets/cover-zl001.jpg" alt=""><div><div class="t">点这里领取资料</div><div class="d">点击查看更多精彩内容</div></div></div>
+</div>
+<div class="btns">
+  <button onclick="cp()">复制链接</button>
+  <button class="primary" onclick="cp()">复制制作链接</button>
+</div>
+<p class="note">扫码后在抖音里点分享，生成的卡片标题封面就是上面这张；点开卡片落到物料页，再跳到你的企微。</p>
+<script>
+function cp(){var i=document.getElementById('lk');i.select();i.setSelectionRange(0,99999);if(navigator.clipboard){navigator.clipboard.writeText(i.value);}else{document.execCommand('copy');}}
+</script>
+</body>
+</html>
